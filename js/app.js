@@ -3,7 +3,7 @@ document.documentElement.classList.add("js");
 
 /* ---- Éléments à révéler au défilement ---- */
 const SELECTOR =
-  ".title, .about-text, .card, .card-skills, .project-card, .center, .form, .form-sub, form .element";
+  ".title, .about-text, .card, .rings, .project-card, .center, .cv-box";
 const animated = Array.from(document.querySelectorAll(SELECTOR));
 
 // Marque + léger décalage (stagger) entre voisins
@@ -16,21 +16,21 @@ animated.forEach((el) => {
   counters.set(parent, i + 1);
 });
 
-function animateSkills(container) {
-  container.querySelectorAll(".card-element").forEach((row) => {
-    const bar = row.querySelector("progress");
-    const span = row.querySelector("span");
-    if (!bar) return;
-    const target = Number(bar.getAttribute("value")) || 0;
-    const duration = 1200;
+// Anneaux de progression (compétences)
+function animateRings(container) {
+  const CIRC = 326.7; // 2π·52
+  container.querySelectorAll(".ring").forEach((ring) => {
+    const target = Number(ring.dataset.value) || 0;
+    const fg = ring.querySelector(".ring-fg");
+    const num = ring.querySelector(".ring-num");
+    if (fg) fg.style.strokeDashoffset = CIRC * (1 - target / 100);
+    if (!num) return;
+    const duration = 1400;
     const start = performance.now();
-    bar.value = 0;
     function tick(now) {
       const t = Math.min((now - start) / duration, 1);
       const eased = 1 - Math.pow(1 - t, 3);
-      const val = Math.round(target * eased);
-      bar.value = val;
-      if (span) span.textContent = val + "%";
+      num.textContent = Math.round(target * eased) + "%";
       if (t < 1) requestAnimationFrame(tick);
     }
     requestAnimationFrame(tick);
@@ -43,8 +43,8 @@ if ("IntersectionObserver" in window && animated.length) {
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
         entry.target.classList.add("in-view");
-        if (entry.target.classList.contains("card-skills")) {
-          animateSkills(entry.target);
+        if (entry.target.classList.contains("rings")) {
+          animateRings(entry.target);
         }
         io.unobserve(entry.target);
       });
@@ -54,7 +54,7 @@ if ("IntersectionObserver" in window && animated.length) {
   animated.forEach((el) => io.observe(el));
 } else {
   animated.forEach((el) => el.classList.add("in-view"));
-  document.querySelectorAll(".card-skills").forEach(animateSkills);
+  document.querySelectorAll(".rings").forEach(animateRings);
 }
 
 /* ---- Header compact + scroll-spy + retour en haut + parallax ---- */
@@ -99,6 +99,27 @@ function onScroll() {
 }
 window.addEventListener("scroll", onScroll, { passive: true });
 onScroll();
+
+/* ---- Inclinaison 3D des cartes au survol ---- */
+if (!reduceMotion && window.matchMedia("(hover: hover)").matches) {
+  const TILT = 8;
+  document.querySelectorAll(".card, .project-card").forEach((card) => {
+    card.addEventListener("mousemove", (e) => {
+      const r = card.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width - 0.5;
+      const py = (e.clientY - r.top) / r.height - 0.5;
+      card.style.transform =
+        "perspective(700px) rotateY(" +
+        px * TILT +
+        "deg) rotateX(" +
+        -py * TILT +
+        "deg) translateY(-6px)";
+    });
+    card.addEventListener("mouseleave", () => {
+      card.style.transform = "";
+    });
+  });
+}
 
 /* ---- Menu hamburger (mobile) ---- */
 const hamburger = document.getElementById("hamburger");

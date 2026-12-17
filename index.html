@@ -37,7 +37,7 @@
             <li><a href="#About">À propos</a></li>
             <li><a href="#Competences">Compétences</a></li>
             <li><a href="#Projets">Projets</a></li>
-            <li><a href="#Contact">Contact</a></li>
+            <li><a href="#CV" class="nav-cv">CV</a></li>
           </ul>
         </div>
       </nav>
@@ -134,21 +134,30 @@
           <h3 class="outil">CYBERSECURITE (Initiation)</h3>
         </div>
       </div>
-      <div class="card-skills">
-        <div class="card-element">
+      <div class="rings">
+        <div class="ring" data-value="70">
+          <svg viewBox="0 0 120 120" aria-hidden="true">
+            <circle class="ring-bg" cx="60" cy="60" r="52" />
+            <circle class="ring-fg" cx="60" cy="60" r="52" />
+          </svg>
+          <span class="ring-num">0%</span>
           <h4>Front-end</h4>
-          <progress max="100" value="70"></progress>
-          <span>70%</span>
         </div>
-        <div class="card-element">
+        <div class="ring" data-value="30">
+          <svg viewBox="0 0 120 120" aria-hidden="true">
+            <circle class="ring-bg" cx="60" cy="60" r="52" />
+            <circle class="ring-fg" cx="60" cy="60" r="52" />
+          </svg>
+          <span class="ring-num">0%</span>
           <h4>Back-end</h4>
-          <progress max="100" value="30"></progress>
-          <span>30%</span>
         </div>
-        <div class="card-element">
+        <div class="ring" data-value="25">
+          <svg viewBox="0 0 120 120" aria-hidden="true">
+            <circle class="ring-bg" cx="60" cy="60" r="52" />
+            <circle class="ring-fg" cx="60" cy="60" r="52" />
+          </svg>
+          <span class="ring-num">0%</span>
           <h4>Base de données</h4>
-          <progress max="100" value="25"></progress>
-          <span>25%</span>
         </div>
       </div>
     </section>
@@ -184,52 +193,31 @@
       </div>
     </section>
 
-    <!-- Contact -->
-    <section id="Contact">
-      <p class="form">Me contacter</p>
-      <p class="form-sub">Une question, une opportunité ? Écrivez-moi.</p>
-      <form action="https://formspree.io/f/mjgpvjyq" method="post">
-        <div class="element">
-          <div class="form-element">
-            <label for="nom">Nom</label>
-            <input
-              type="text"
-              placeholder="Votre nom"
-              id="nom"
-              autocomplete="family-name"
-              name="nom"
-              required
-            />
-          </div>
-          <div class="form-element">
-            <label for="Prenom">Prénom</label>
-            <input
-              type="text"
-              placeholder="Votre prénom"
-              id="Prenom"
-              autocomplete="given-name"
-              name="prenom"
-              required
-            />
-          </div>
-          <div class="form-element">
-            <label for="number">Numéro</label>
-            <input
-              type="tel"
-              placeholder="eg : +228 ..."
-              id="number"
-              name="Numero"
-            />
-          </div>
-          <div class="form-element">
-            <label for="formtxt">Message</label>
-            <textarea name="message" id="formtxt" class="txt" required></textarea>
-          </div>
-          <div class="form-element">
-            <button class="btn" id="submit" type="submit">Envoyer</button>
-          </div>
+    <!-- CV -->
+    <section id="CV">
+      <div class="cv-box">
+        <div class="cv-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+            <polyline points="14 2 14 8 20 8" />
+            <line x1="12" y1="18" x2="12" y2="12" />
+            <polyline points="9 15 12 18 15 15" />
+          </svg>
         </div>
-      </form>
+        <h2 class="cv-title">Mon CV</h2>
+        <p class="cv-sub">
+          Téléchargez mon curriculum vitae pour en savoir plus sur mon parcours,
+          mes compétences et mes expériences.
+        </p>
+        <a class="cv-btn" href="./cv.pdf" download>
+          <span>Télécharger mon CV</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+        </a>
+      </div>
     </section>
 
     <footer class="end">
