@@ -680,3 +680,109 @@ footer {
   opacity: 1;
   transform: translateY(-3px);
 }
+
+/* =================== DYNAMIQUE / ANIMATIONS =================== */
+
+/* Apparition au défilement (actif seulement si JS dispo) */
+html.js [data-animate] {
+  opacity: 0;
+  transform: translateY(34px);
+  transition: opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1),
+    transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: opacity, transform;
+}
+
+html.js [data-animate].in-view {
+  opacity: 1;
+  transform: none;
+}
+
+/* Header qui se compacte au scroll */
+.header {
+  transition: box-shadow 0.3s ease;
+}
+
+.header.scrolled {
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+}
+
+.header.scrolled nav {
+  height: 60px;
+}
+
+nav {
+  transition: height 0.3s ease;
+}
+
+/* Lien de navigation actif (scroll-spy) */
+.nav-links a.active {
+  border-bottom-color: #fff;
+}
+
+/* Bouton retour en haut */
+.to-top {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  width: 48px;
+  height: 48px;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: var(--primary-color);
+  color: #fff;
+  font-size: 1.4rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 900;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(14px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+}
+
+.to-top.show {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+.to-top:hover {
+  background: var(--secondary-color);
+  transform: translateY(-3px);
+}
+
+/* Portrait flottant (boucle douce) */
+.img-font img {
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+/* Respect des préférences d'accessibilité */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  html.js [data-animate] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none;
+  }
+  .img-font img {
+    animation: none;
+  }
+}
