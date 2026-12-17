@@ -3,49 +3,67 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="./Style/responsive.css">
+    <meta
+      name="description"
+      content="Projets de développement réalisés par Komi Anani Dieu-Donné AZIANO."
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn-uicons.flaticon.com/3.0.0/uicons-brands/css/uicons-brands.css"
+    />
     <link rel="stylesheet" href="./Style/styl.css">
+    <link rel="stylesheet" href="./Style/responsive.css">
     <title>Mes Projets</title>
 </head>
 <body>
-    
+
  <section class="firstElement">
     <header class="header">
       <nav class="nav-bar">
-        <button class="burger-menu" id="burger-btn" hidden>&#9776;</button>
+        <div class="hamburger" id="hamburger">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
 
         <div class="nav-link" id="menu-box">
-          <ul>
-            <li><a href="index.html#Profile">Accueil</a></li> 
-           <li><a href="index.html#Competences">Competences</a></li>
+          <ul class="nav-links">
+            <li><a href="index.html#Profile">Accueil</a></li>
+            <li><a href="index.html#Competences">Competences</a></li>
             <li><a href="projets.html">Projets</a></li>
             <li><a href="index.html#Contact">Contact</a></li>
-
           </ul>
         </div>
       </nav>
     </header>
   </section>
 
+  <section id="Competences">
+    <div class="title">
+      <h1 class="cptence">Mes Projets</h1>
+      <p>
+        Retrouvez mes réalisations et le code source de mes projets de
+        développement sur mon GitHub.
+      </p>
+    </div>
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+    <div class="competence">
+      <div class="card">
+        <div class="icon">
+          <img src="./icon/coding.png" alt="Icône code" />
+        </div>
+        <h3 class="outil">Projets sur GitHub</h3>
+        <a href="https://www.github.com/donas9269">
+          <button>Voir mon GitHub</button>
+        </a>
+      </div>
+    </div>
+  </section>
 
 <footer class="end">
     &copy; 2025,Designer by Donas AZIANO
 </footer>
+
+<script src="./js/app.js"></script>
 </body>
 </html>
