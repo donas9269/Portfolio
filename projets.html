@@ -13,57 +13,79 @@
     />
     <link rel="stylesheet" href="./Style/styl.css">
     <link rel="stylesheet" href="./Style/responsive.css">
-    <title>Mes Projets</title>
+    <title>Mes Projets — Donas AZIANO</title>
 </head>
 <body>
 
- <section class="firstElement">
-    <header class="header">
-      <nav class="nav-bar">
-        <div class="hamburger" id="hamburger">
-          <span></span>
-          <span></span>
-          <span></span>
-        </div>
+  <header class="header">
+    <nav class="nav-bar">
+      <a href="index.html#Profile" class="brand">Donas AZIANO</a>
 
-        <div class="nav-link" id="menu-box">
-          <ul class="nav-links">
-            <li><a href="index.html#Profile">Accueil</a></li>
-            <li><a href="index.html#Competences">Competences</a></li>
-            <li><a href="projets.html">Projets</a></li>
-            <li><a href="index.html#Contact">Contact</a></li>
-          </ul>
-        </div>
-      </nav>
-    </header>
-  </section>
+      <div class="hamburger" id="hamburger" aria-label="Menu" role="button" tabindex="0">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
 
-  <section id="Competences">
+      <div class="nav-link" id="menu-box">
+        <ul class="nav-links">
+          <li><a href="index.html#Profile">Accueil</a></li>
+          <li><a href="index.html#About">À propos</a></li>
+          <li><a href="index.html#Competences">Compétences</a></li>
+          <li><a href="projets.html">Projets</a></li>
+          <li><a href="index.html#Contact">Contact</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <section id="Projets" style="margin-top: 70px;">
     <div class="title">
-      <h1 class="cptence">Mes Projets</h1>
-      <p>
-        Retrouvez mes réalisations et le code source de mes projets de
-        développement sur mon GitHub.
-      </p>
+      <h1>Mes Projets</h1>
+      <p>Mes réalisations et le code source de mes projets de développement.</p>
     </div>
 
-    <div class="competence">
-      <div class="card">
-        <div class="icon">
-          <img src="./icon/coding.png" alt="Icône code" />
-        </div>
-        <h3 class="outil">Projets sur GitHub</h3>
-        <a href="https://www.github.com/donas9269">
-          <button>Voir mon GitHub</button>
+    <div class="projects-grid">
+      <div class="project-card">
+        <h3>Portfolio personnel</h3>
+        <p>
+          Site vitrine responsive développé en HTML, CSS et JavaScript pour
+          présenter mon parcours, mes compétences et mes contacts.
+        </p>
+        <a class="btn-outline" href="index.html#Profile">Voir le site</a>
+      </div>
+
+      <div class="project-card">
+        <h3>Code source sur GitHub</h3>
+        <p>
+          Retrouvez l'ensemble de mes dépôts et projets open source sur mon
+          profil GitHub.
+        </p>
+        <a class="btn-outline" href="https://www.github.com/donas9269" target="_blank" rel="noopener">
+          Voir mon GitHub
         </a>
       </div>
     </div>
   </section>
 
-<footer class="end">
-    &copy; 2025,Designer by Donas AZIANO
-</footer>
+  <footer class="end">
+    <div class="footer-social">
+      <a href="https://www.github.com/donas9269" aria-label="GitHub" target="_blank" rel="noopener">
+        <i class="fi fi-brands-github"></i>
+      </a>
+      <a
+        href="https://www.linkedin.com/in/komi-anani-dieu-donné-aziano-679687329"
+        aria-label="LinkedIn" target="_blank" rel="noopener"
+      >
+        <i class="fi fi-brands-linkedin"></i>
+      </a>
+      <a href="https://wa.me/22892696236" aria-label="WhatsApp" target="_blank" rel="noopener">
+        <i class="fi fi-brands-whatsapp"></i>
+      </a>
+    </div>
+    &copy; 2025, Designed by Donas AZIANO
+  </footer>
 
-<script src="./js/app.js"></script>
+  <script src="./js/app.js"></script>
 </body>
 </html>

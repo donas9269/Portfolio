@@ -20,93 +20,104 @@
   </head>
 
   <body>
-    <!-- debut du site avec la mise en place de l'entete -->
-    <section class="firstElement">
-      <header class="header">
-        <nav class="nav-bar">
-          <div class="hamburger" id="hamburger">
-            <span></span>
-            <span></span>
-            <span></span>
-          </div>
+    <!-- Entête / navigation -->
+    <header class="header">
+      <nav class="nav-bar">
+        <a href="#Profile" class="brand">Donas AZIANO</a>
 
-          <div class="nav-link" id="menu-box">
-            <ul class="nav-links">
-              <li><a href="#Profile">Accueil</a></li>
-              <li><a href="#Competences">Competences</a></li>
-              <li><a href="projets.html">Projets</a></li>
-              <li><a href="#Contact">Contact</a></li>
-            </ul>
-          </div>
-        </nav>
-      </header>
-    </section>
+        <div class="hamburger" id="hamburger" aria-label="Menu" role="button" tabindex="0">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
 
-    <!-- mon profile  -->
+        <div class="nav-link" id="menu-box">
+          <ul class="nav-links">
+            <li><a href="#Profile">Accueil</a></li>
+            <li><a href="#About">À propos</a></li>
+            <li><a href="#Competences">Compétences</a></li>
+            <li><a href="#Projets">Projets</a></li>
+            <li><a href="#Contact">Contact</a></li>
+          </ul>
+        </div>
+      </nav>
+    </header>
 
+    <!-- Hero / profil -->
     <section class="profile" id="Profile">
       <div class="img-font">
         <div class="img">
           <img src="./pp.jpeg" alt="Photo de Komi Anani Dieu-Donné AZIANO" />
         </div>
       </div>
-      <div class="biographie" id="bgraphy">
+      <div class="biographie">
         <h1 class="nom">
           Hi ! i'm Komi Anani <br />
-          <span>Dieu-Donné AZIANO </span>
+          <span>Dieu-Donné AZIANO</span>
         </h1>
 
-        <p class="histoire">Etudiant en Développement d'applications</p>
+        <p class="histoire">Étudiant en Développement d'applications</p>
         <p class="info">
           Je suis un grand passionné des nouvelles technologies et du
-          développement web
+          développement web.
         </p>
         <div class="contactLink">
-          <div class="github">
-            <a href="https://www.github.com/donas9269"
-              ><button><i class="fi fi-brands-github"></i></button
-            ></a>
-          </div>
-
-          <div class="lindk">
-            <a
-              href="https://www.linkedin.com/in/komi-anani-dieu-donné-aziano-679687329"
-              ><button>
-                <i class="fi fi-brands-linkedin"></i></button
-            ></a>
-          </div>
-
-          <div class="whatsapp">
-            <a href="https://wa.me/22892696236"
-              ><button><i class="fi fi-brands-whatsapp"></i></button
-            ></a>
-          </div>
+          <a href="https://www.github.com/donas9269" aria-label="GitHub" target="_blank" rel="noopener">
+            <button><i class="fi fi-brands-github"></i></button>
+          </a>
+          <a
+            href="https://www.linkedin.com/in/komi-anani-dieu-donné-aziano-679687329"
+            aria-label="LinkedIn" target="_blank" rel="noopener"
+          >
+            <button><i class="fi fi-brands-linkedin"></i></button>
+          </a>
+          <a href="https://wa.me/22892696236" aria-label="WhatsApp" target="_blank" rel="noopener">
+            <button><i class="fi fi-brands-whatsapp"></i></button>
+          </a>
         </div>
       </div>
 
       <div class="raccourci">
-        <div class="cpt">
-         <a class="Aprojet" href="#Competences"> <button class="compt">Voir mes competences</button></a>
-        </div>
-
-        <div class="atout">
-          <a href="projets.html"><button class="projet">Mes projets</button></a>
-        </div>
+        <a class="Aprojet" href="#Competences">
+          <button class="compt">Voir mes compétences</button>
+        </a>
+        <a class="Aprojet" href="#Projets">
+          <button class="projet">Mes projets</button>
+        </a>
       </div>
     </section>
 
+    <!-- À propos -->
+    <section id="About">
+      <div class="title">
+        <h1>À propos de moi</h1>
+      </div>
+      <div class="about-text">
+        <p>
+          Étudiant en développement d'applications, je conçois des interfaces
+          web modernes et je m'intéresse de près aux nouvelles technologies.
+        </p>
+        <p>
+          Mon objectif : créer des applications utiles, propres et agréables à
+          utiliser, tout en continuant à progresser côté back-end, bases de
+          données et cybersécurité.
+        </p>
+      </div>
+    </section>
+
+    <!-- Compétences -->
     <section id="Competences">
       <div class="title">
         <h1 class="cptence">Mes Compétences</h1>
         <p>
           Technologies et outils que je maîtrise pour créer des applications
-          modernes
+          modernes.
         </p>
       </div>
       <div class="competence">
         <div class="card">
           <div class="icon">
-            <img src="./icon/coding.png" alt="coding icon" />
+            <img src="./icon/coding.png" alt="Icône développement web" />
           </div>
           <h3 class="outil">HTML / CSS / JAVASCRIPT</h3>
         </div>
@@ -142,55 +153,103 @@
       </div>
     </section>
 
-    <form action="https://formspree.io/f/mjgpvjyq" method="post" id="Contact">
-      <p class="form">Formulaire</p>
-      <div class="element">
-        <div class="form-element">
-          <label for="nom">Nom:</label>
-          <input
-            type="text"
-            placeholder="votre nom"
-            id="nom"
-            autocomplete="none"
-            name="nom"
-          />
+    <!-- Projets (aperçu) -->
+    <section id="Projets">
+      <div class="title">
+        <h1>Mes Projets</h1>
+        <p>Un aperçu de mes réalisations et de mon code.</p>
+      </div>
+      <div class="projects-grid">
+        <div class="project-card">
+          <h3>Portfolio personnel</h3>
+          <p>
+            Site vitrine responsive développé en HTML, CSS et JavaScript pour
+            présenter mon parcours.
+          </p>
+          <a class="btn-outline" href="projets.html">Voir la page projets</a>
         </div>
-        <div class="form-element">
-          <label for="Prenom">Prenom:</label>
-          <input
-            type="text"
-            placeholder="votre Prenom"
-            id="Prenom"
-            autocomplete="none"
-            name="prenom"
-          />
-        </div>
-        <div class="form-element">
-          <label for="number">Numero:</label>
-          <input
-            type="number"
-            placeholder="eg:+01243...."
-            id="number"
-            name="Numero"
-          />
-        </div>
-        <div class="form-element">
-          <label for="formtxt">Message</label>
-          <textarea name="message" id="formtxt" class="txt"></textarea>
-        </div>
-        <div class="form-element">
-          <button class="btn" id="submit" type="submit">Envoyer</button>
+        <div class="project-card">
+          <h3>Code source sur GitHub</h3>
+          <p>
+            Retrouvez l'ensemble de mes dépôts et projets open source sur mon
+            profil GitHub.
+          </p>
+          <a class="btn-outline" href="https://www.github.com/donas9269" target="_blank" rel="noopener">
+            Voir mon GitHub
+          </a>
         </div>
       </div>
-    </form>
-
-    <section id="contact-element">
-      <!-- Section vide supprimée -->
+      <div class="center">
+        <a class="btn-outline" href="projets.html">Tous mes projets</a>
+      </div>
     </section>
 
-    <footer class="end">&copy; 2025,Designer by Donas AZIANO</footer>
+    <!-- Contact -->
+    <section id="Contact">
+      <p class="form">Me contacter</p>
+      <p class="form-sub">Une question, une opportunité ? Écrivez-moi.</p>
+      <form action="https://formspree.io/f/mjgpvjyq" method="post">
+        <div class="element">
+          <div class="form-element">
+            <label for="nom">Nom</label>
+            <input
+              type="text"
+              placeholder="Votre nom"
+              id="nom"
+              autocomplete="family-name"
+              name="nom"
+              required
+            />
+          </div>
+          <div class="form-element">
+            <label for="Prenom">Prénom</label>
+            <input
+              type="text"
+              placeholder="Votre prénom"
+              id="Prenom"
+              autocomplete="given-name"
+              name="prenom"
+              required
+            />
+          </div>
+          <div class="form-element">
+            <label for="number">Numéro</label>
+            <input
+              type="tel"
+              placeholder="eg : +228 ..."
+              id="number"
+              name="Numero"
+            />
+          </div>
+          <div class="form-element">
+            <label for="formtxt">Message</label>
+            <textarea name="message" id="formtxt" class="txt" required></textarea>
+          </div>
+          <div class="form-element">
+            <button class="btn" id="submit" type="submit">Envoyer</button>
+          </div>
+        </div>
+      </form>
+    </section>
 
-    <!-- script pour l'affichage du burger menu -->
+    <footer class="end">
+      <div class="footer-social">
+        <a href="https://www.github.com/donas9269" aria-label="GitHub" target="_blank" rel="noopener">
+          <i class="fi fi-brands-github"></i>
+        </a>
+        <a
+          href="https://www.linkedin.com/in/komi-anani-dieu-donné-aziano-679687329"
+          aria-label="LinkedIn" target="_blank" rel="noopener"
+        >
+          <i class="fi fi-brands-linkedin"></i>
+        </a>
+        <a href="https://wa.me/22892696236" aria-label="WhatsApp" target="_blank" rel="noopener">
+          <i class="fi fi-brands-whatsapp"></i>
+        </a>
+      </div>
+      &copy; 2025, Designed by Donas AZIANO
+    </footer>
+
     <script src="./js/app.js"></script>
   </body>
 </html>

@@ -7,6 +7,14 @@
   --card-bg: #fff;
   --border-color: #ddd;
   --text-light: #666;
+
+  /* Design tokens (espacement / rayon / ombre) */
+  --radius: 16px;
+  --radius-sm: 12px;
+  --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 12px 24px rgba(0, 0, 0, 0.12);
+  --container: 1200px;
+  --section-pad: 5rem 2rem;
 }
 
 /* Reset simple */
@@ -19,12 +27,34 @@
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
 body {
   font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
   color: var(--text-color);
   background: var(--bg-color);
   line-height: 1.6;
   min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+footer {
+  margin-top: auto;
+}
+
+/* Conteneur centré réutilisable */
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+}
+
+img {
+  max-width: 100%;
 }
 
 /* Header */
@@ -32,45 +62,53 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
-  text-align: center;
   width: 100%;
   background: var(--primary-color);
   color: #fff;
   position: fixed;
   top: 0;
   z-index: 1000;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
 }
 
 nav {
   width: 100%;
-  position: static;
-  top: 0px;
+  max-width: var(--container);
   height: 70px;
   display: flex;
   align-items: center;
-  justify-content: flex-end;
+  justify-content: space-between;
   padding: 0 2rem;
+}
+
+/* Nom / marque à gauche */
+.brand {
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.2rem;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
 }
 
 nav ul {
   list-style: none;
-  text-decoration: none;
 }
 
 nav li {
   list-style: none;
   display: inline-block;
-  text-decoration: none;
-  margin: 0 1.5rem;
+  margin: 0 1rem;
 }
 
 a {
   color: #fff;
   text-decoration: none;
-  margin: 0 5px;
-  padding: 0.5rem 0;
   display: inline-block;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.nav-links a {
+  padding: 0.5rem 0;
   letter-spacing: 0.5px;
   font-weight: 500;
   border-bottom: 2px solid transparent;
@@ -81,8 +119,36 @@ nav a:hover {
   border-bottom-color: #fff;
 }
 
-/*profile*/
+/* Hamburger */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+}
 
+.hamburger span {
+  display: block;
+  width: 26px;
+  height: 3px;
+  background: #fff;
+  border-radius: 3px;
+  transition: all 0.3s ease;
+}
+
+.hamburger.active span:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+}
+.hamburger.active span:nth-child(2) {
+  opacity: 0;
+}
+.hamburger.active span:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
+}
+
+/* Profile / Hero */
 .profile {
   background-color: var(--primary-color);
   width: 100%;
@@ -90,22 +156,17 @@ nav a:hover {
   align-items: center;
   display: flex;
   flex-direction: column;
-  padding: 5rem 2rem 3rem;
+  padding: 5rem 2rem 4rem;
   margin-top: 70px;
-}
-
-.img-font {
-  top: 0;
 }
 
 .img-font img {
   width: 250px;
   height: 250px;
   margin-top: 1rem;
-  background-repeat: no-repeat;
   object-fit: cover;
   border-radius: 50%;
-  border: 4px solid rgba(255, 255, 255, 0.2);
+  border: 4px solid rgba(255, 255, 255, 0.25);
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
   transition: transform 0.3s ease;
 }
@@ -117,10 +178,11 @@ nav a:hover {
 .biographie {
   margin-top: 2rem;
   text-align: center;
+  max-width: 640px;
 }
 
 .biographie h1 {
-  font-size: 3.5rem;
+  font-size: 3.25rem;
   line-height: 1.2;
   color: #ffffff;
   margin: 0 0 1rem;
@@ -140,24 +202,28 @@ nav a:hover {
   color: rgba(255, 255, 255, 0.9);
   font-size: 1rem;
   max-width: 500px;
+  margin: 0 auto;
 }
 
 .contactLink {
   margin-top: 2rem;
   display: inline-flex;
   gap: 1rem;
+  justify-content: center;
 }
 
 .contactLink button {
-  border: 2px solid rgba(255, 255, 255, 0.3);
-  padding: 12px 18px;
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
   justify-content: center;
-  text-align: center;
+  border: 2px solid rgba(255, 255, 255, 0.3);
   background: rgba(255, 255, 255, 0.15);
   color: #fff;
-  border-radius: 12px;
+  border-radius: 50%;
   cursor: pointer;
-  font-size: 1.2rem;
+  font-size: 1.3rem;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   backdrop-filter: blur(4px);
 }
@@ -165,27 +231,27 @@ nav a:hover {
 .contactLink button:hover {
   background: rgba(255, 255, 255, 0.25);
   border-color: rgba(255, 255, 255, 0.5);
-  transform: scale(1.05);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
 }
 
 .raccourci {
-  margin-top: .7rem;
-  margin-bottom: .5rem;
+  margin-top: 2rem;
   display: inline-flex;
-  gap: 1.5rem;
-  transition: all 0.3s ease;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: center;
 }
-.Aprojet{
-  list-style: none;
-  text-decoration: none;
 
+.Aprojet {
+  text-decoration: none;
 }
 
 .compt,
 .projet {
   cursor: pointer;
   font-size: 1rem;
-  border-radius: 12px;
+  border-radius: var(--radius-sm);
   padding: 12px 24px;
   border: none;
   font-weight: 600;
@@ -193,43 +259,44 @@ nav a:hover {
 }
 
 .compt {
-  background: rgba(247, 247, 247, 0.842);
-  color: rgb(4, 74, 224);
+  background: #fff;
+  color: var(--secondary-color);
   border: 2px solid rgba(255, 255, 255, 0.3);
 }
 
 .compt:hover {
-
-  transform: scale(1.05);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
 }
 
 .projet {
-  background: rgba(255, 255, 255, 0.37);
+  background: rgba(255, 255, 255, 0.15);
   color: #fff;
-  border: 2px solid rgba(255, 255, 255, 0.3);
+  border: 2px solid rgba(255, 255, 255, 0.5);
   backdrop-filter: blur(4px);
 }
 
 .projet:hover {
-  background: rgba(255, 255, 255, 0.35);
-  color:#333;
-  transform: scale(1.05);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  background: rgba(255, 255, 255, 0.28);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
 }
 
-/*competences*/
-#Competences {
-  background-color: var(--bg-color);
-  padding: 5rem 2rem;
+/* Sections génériques */
+section {
+  scroll-margin-top: 80px;
+}
+
+.section-pad {
+  padding: var(--section-pad);
 }
 
 .title {
-  justify-content: center;
   text-align: center;
   margin-bottom: 3rem;
 }
 
+.title h1,
 .cptence {
   font-size: 2.5rem;
   font-weight: 700;
@@ -240,31 +307,53 @@ nav a:hover {
 .title p {
   line-height: 1.6;
   font-size: 1.1rem;
-  margin-bottom: 0;
   color: var(--text-light);
-  max-width: 500px;
-  margin-left: auto;
-  margin-right: auto;
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+/* À propos */
+#About {
+  background: var(--card-bg);
+  padding: var(--section-pad);
+}
+
+.about-text {
+  max-width: 760px;
+  margin: 0 auto;
+  text-align: center;
+  font-size: 1.1rem;
+  color: var(--text-light);
+}
+
+.about-text p + p {
+  margin-top: 1rem;
+}
+
+/* Compétences */
+#Competences {
+  background-color: var(--bg-color);
+  padding: var(--section-pad);
 }
 
 .competence {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 2rem;
   justify-content: center;
-  max-width: 1200px;
-  margin: 0 auto;
-  margin-bottom: 3rem;
+  max-width: var(--container);
+  margin: 0 auto 3rem;
 }
 
 .card {
   background: var(--card-bg);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  box-shadow: var(--shadow-sm);
   border: 1px solid var(--border-color);
-  border-radius: 16px;
+  border-radius: var(--radius);
   text-align: center;
   display: flex;
   flex-direction: column;
+  align-items: center;
   padding: 2rem;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   overflow: hidden;
@@ -283,7 +372,7 @@ nav a:hover {
 
 .card:hover {
   transform: translateY(-8px);
-  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+  box-shadow: var(--shadow-md);
   border-color: var(--primary-color);
 }
 
@@ -298,6 +387,11 @@ nav a:hover {
   transform: scale(1.1);
 }
 
+.outil {
+  font-size: 1.1rem;
+  color: var(--text-color);
+}
+
 .card-skills {
   display: flex;
   justify-content: center;
@@ -308,8 +402,8 @@ nav a:hover {
   background: var(--card-bg);
   max-width: 1000px;
   margin: 0 auto;
-  border-radius: 16px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
 }
 
 .card-element {
@@ -319,26 +413,115 @@ nav a:hover {
 }
 
 .card-element h4 {
-  display: flex;
-  flex-direction: column;
   font-size: 1.1rem;
   font-weight: 600;
   color: var(--text-color);
-  margin-bottom: 1rem;
+  margin-bottom: 0.75rem;
 }
 
-/* Form Section */
+.card-element progress {
+  width: 100%;
+}
+
+.card-element span {
+  display: inline-block;
+  margin-top: 0.4rem;
+  font-weight: 600;
+  color: var(--text-light);
+}
+
+progress {
+  width: 100%;
+  height: 14px;
+  border: none;
+  border-radius: 10px;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+progress::-webkit-progress-bar {
+  background: #eee;
+  border-radius: 10px;
+}
+
+progress::-webkit-progress-value {
+  background: var(--primary-color);
+  border-radius: 10px;
+}
+
+progress::-moz-progress-bar {
+  background: var(--primary-color);
+  border-radius: 10px;
+}
+
+/* Projets (aperçu page d'accueil) */
+#Projets {
+  background: var(--card-bg);
+  padding: var(--section-pad);
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  max-width: var(--container);
+  margin: 0 auto 2.5rem;
+}
+
+.project-card {
+  background: var(--bg-color);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 2rem;
+  text-align: center;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.project-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--primary-color);
+}
+
+.project-card h3 {
+  margin-bottom: 0.75rem;
+  color: var(--text-color);
+}
+
+.project-card p {
+  color: var(--text-light);
+  margin-bottom: 1.25rem;
+}
+
+.btn-outline {
+  display: inline-block;
+  padding: 10px 22px;
+  border-radius: var(--radius-sm);
+  background: var(--primary-color);
+  color: #fff;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.btn-outline:hover {
+  background: var(--secondary-color);
+  transform: translateY(-2px);
+}
+
+.center {
+  text-align: center;
+}
+
+/* Formulaire / Contact */
 #Contact {
-  padding: 5rem 2rem;
+  padding: var(--section-pad);
   background: var(--bg-color);
 }
 
 .element {
-  justify-content: center;
   display: flex;
-   animation: fadeIn 1s ease-in-out;
   flex-direction: column;
-  height: auto;
+  animation: fadeIn 1s ease-in-out;
   text-align: center;
   width: 100%;
   max-width: 600px;
@@ -346,63 +529,52 @@ nav a:hover {
   padding: 0 2rem;
 }
 
-
-.reveal{
+.reveal {
   opacity: 0;
   transform: translateY(50px);
   transition: all 0.6s ease;
 }
 
-.reveal.active{
+.reveal.active {
   opacity: 1;
   transform: translateY(0);
 }
 
-
-@keyframes fadeIn{
-  from{
+@keyframes fadeIn {
+  from {
     opacity: 0;
-    transform: translateY(-50px);
+    transform: translateY(-30px);
   }
-  to{
+  to {
     opacity: 1;
     transform: translateY(0);
   }
 }
 
-progress::-webkit-progress-bar{
-  background: #eee;
-  border: 1px solid #ccc;
-  border-radius: 10px;
-}
-
-progress::-webkit-progress-value{
-  background: #2196f3;
-   border: 1px solid #ccc;
-  border-radius: 10px;
-}
-
-
 .form {
-  margin-bottom: 2rem;
-  margin-top: 0;
+  margin-bottom: 0.5rem;
   display: block;
-  font-size: 2rem;
+  font-size: 2.5rem;
   font-weight: 700;
   text-align: center;
   color: var(--text-color);
+}
+
+.form-sub {
+  text-align: center;
+  color: var(--text-light);
+  margin-bottom: 2rem;
+  font-size: 1.1rem;
 }
 
 .form-element {
   margin-bottom: 1.5rem;
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
 }
 
 label {
-  display: flex;
-  flex-direction: column;
   font-size: 1rem;
   font-weight: 600;
   color: var(--text-color);
@@ -414,9 +586,9 @@ label {
 input {
   width: 100%;
   height: 48px;
-  border: .5px solid #085dfa;
+  border: 1px solid var(--border-color);
   font-size: 1rem;
-  border-radius: 12px;
+  border-radius: var(--radius-sm);
   padding: 0.75rem 1rem;
   outline: none;
   transition: all 0.3s ease;
@@ -424,44 +596,38 @@ input {
   color: var(--text-color);
 }
 
-input[type=number]::-webkit-inner-spin-button,
-input[type=number]::-webkit-outer-spin-button {
+input[type='number']::-webkit-inner-spin-button,
+input[type='number']::-webkit-outer-spin-button {
   -webkit-appearance: none;
   margin: 0;
 }
 
-input:focus {
-  border: 2.8px solid #085dfa;
-  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+input:focus,
+textarea:focus {
+  border: 2px solid var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(33, 150, 243, 0.12);
 }
 
 textarea {
   width: 100%;
-  height: 300px;
-  border: .5px solid #085dfa;
-  font-family: Roboto,  sans-serif;
+  height: 220px;
+  border: 1px solid var(--border-color);
+  font-family: Roboto, sans-serif;
   outline: none;
-  resize: none;
+  resize: vertical;
   background: var(--card-bg);
-  border-radius: 12px;
+  border-radius: var(--radius-sm);
   padding: 0.75rem 1rem;
   font-size: 1rem;
-  font-weight: 400;
   color: var(--text-color);
   transition: all 0.3s ease;
-}
-
-textarea:focus {
- border: 2.8px solid #085dfa;
-
-  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
 }
 
 button {
   padding: 12px 32px;
   margin-top: 1rem;
   border: none;
-  border-radius: 12px;
+  border-radius: var(--radius-sm);
   background: var(--primary-color);
   color: white;
   font-weight: 600;
@@ -471,8 +637,9 @@ button {
 }
 
 button:hover {
+  background: var(--secondary-color);
   transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(99, 102, 241, 0.4);
+  box-shadow: 0 8px 20px rgba(33, 150, 243, 0.3);
 }
 
 button:active {
@@ -486,11 +653,30 @@ form {
   width: 100%;
 }
 
+/* Footer */
 footer {
-  justify-content: center;
-  padding: 2rem;
+  padding: 2.5rem 2rem;
   color: #fff;
-  font-size: 1.2rem;
+  font-size: 1rem;
   text-align: center;
   background: var(--primary-color);
+}
+
+.footer-social {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  margin-bottom: 1rem;
+  font-size: 1.4rem;
+}
+
+.footer-social a {
+  color: #fff;
+  opacity: 0.9;
+  transition: all 0.3s ease;
+}
+
+.footer-social a:hover {
+  opacity: 1;
+  transform: translateY(-3px);
 }

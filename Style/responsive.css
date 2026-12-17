@@ -15,6 +15,11 @@
     font-size: 1.1rem;
   }
 
+  .title h1,
+  .cptence{
+    font-size: 2rem;
+  }
+
   .img-font img{
     width: 200px;
     height: 200px;
@@ -70,8 +75,15 @@
     display: flex;
   }
 
-  /* PROFILE */
+  /* SECTIONS */
   .profile{
+    padding: 3rem 1rem;
+  }
+
+  #About,
+  #Competences,
+  #Projets,
+  #Contact{
     padding: 3rem 1rem;
   }
 
