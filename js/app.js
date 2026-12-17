@@ -3,7 +3,7 @@ document.documentElement.classList.add("js");
 
 /* ---- Éléments à révéler au défilement ---- */
 const SELECTOR =
-  ".title, .about-text, .card, .rings, .project-card, .center, .cv-box";
+  ".title, .about-text, .card, .project-card, .center, .contact-info, .contact-form";
 const animated = Array.from(document.querySelectorAll(SELECTOR));
 
 // Marque + léger décalage (stagger) entre voisins
@@ -16,36 +16,12 @@ animated.forEach((el) => {
   counters.set(parent, i + 1);
 });
 
-// Anneaux de progression (compétences)
-function animateRings(container) {
-  const CIRC = 326.7; // 2π·52
-  container.querySelectorAll(".ring").forEach((ring) => {
-    const target = Number(ring.dataset.value) || 0;
-    const fg = ring.querySelector(".ring-fg");
-    const num = ring.querySelector(".ring-num");
-    if (fg) fg.style.strokeDashoffset = CIRC * (1 - target / 100);
-    if (!num) return;
-    const duration = 1400;
-    const start = performance.now();
-    function tick(now) {
-      const t = Math.min((now - start) / duration, 1);
-      const eased = 1 - Math.pow(1 - t, 3);
-      num.textContent = Math.round(target * eased) + "%";
-      if (t < 1) requestAnimationFrame(tick);
-    }
-    requestAnimationFrame(tick);
-  });
-}
-
 if ("IntersectionObserver" in window && animated.length) {
   const io = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
         entry.target.classList.add("in-view");
-        if (entry.target.classList.contains("rings")) {
-          animateRings(entry.target);
-        }
         io.unobserve(entry.target);
       });
     },
@@ -54,7 +30,6 @@ if ("IntersectionObserver" in window && animated.length) {
   animated.forEach((el) => io.observe(el));
 } else {
   animated.forEach((el) => el.classList.add("in-view"));
-  document.querySelectorAll(".rings").forEach(animateRings);
 }
 
 /* ---- Header compact + scroll-spy + retour en haut + parallax ---- */

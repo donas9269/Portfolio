@@ -37,7 +37,8 @@
             <li><a href="#About">À propos</a></li>
             <li><a href="#Competences">Compétences</a></li>
             <li><a href="#Projets">Projets</a></li>
-            <li><a href="#CV" class="nav-cv">CV</a></li>
+            <li><a href="#Contact">Contact</a></li>
+            <li><a href="./cv.pdf" class="nav-cv" download>CV</a></li>
           </ul>
         </div>
       </nav>
@@ -84,6 +85,16 @@
         <a class="Aprojet" href="#Projets">
           <button class="projet">Mes projets</button>
         </a>
+        <a class="Aprojet" href="./cv.pdf" download>
+          <button class="cv-hero">
+            Télécharger mon CV
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+          </button>
+        </a>
       </div>
     </section>
 
@@ -116,48 +127,47 @@
       </div>
       <div class="competence">
         <div class="card">
-          <div class="icon">
+          <div class="badge">
             <img src="./icon/coding.png" alt="Icône développement web" />
           </div>
-          <h3 class="outil">HTML / CSS / JAVASCRIPT</h3>
+          <h3 class="outil">HTML / CSS / JavaScript</h3>
+          <p class="outil-desc">
+            Création d'interfaces web modernes, responsives et accessibles.
+          </p>
+          <div class="tags">
+            <span class="tag">HTML5</span>
+            <span class="tag">CSS3</span>
+            <span class="tag">JavaScript</span>
+          </div>
         </div>
+
         <div class="card">
-          <div class="icon">
+          <div class="badge">
             <img src="./icon/database (1).png" alt="Icône base de données" />
           </div>
-          <h3 class="outil">JAVA / MYSQL</h3>
+          <h3 class="outil">Java / MySQL</h3>
+          <p class="outil-desc">
+            Logique applicative et gestion de bases de données relationnelles.
+          </p>
+          <div class="tags">
+            <span class="tag">Java</span>
+            <span class="tag">MySQL</span>
+            <span class="tag">SQL</span>
+          </div>
         </div>
+
         <div class="card">
-          <div class="icon">
+          <div class="badge">
             <img src="./icon/cyber-security.png" alt="Icône cybersécurité" />
           </div>
-          <h3 class="outil">CYBERSECURITE (Initiation)</h3>
-        </div>
-      </div>
-      <div class="rings">
-        <div class="ring" data-value="70">
-          <svg viewBox="0 0 120 120" aria-hidden="true">
-            <circle class="ring-bg" cx="60" cy="60" r="52" />
-            <circle class="ring-fg" cx="60" cy="60" r="52" />
-          </svg>
-          <span class="ring-num">0%</span>
-          <h4>Front-end</h4>
-        </div>
-        <div class="ring" data-value="30">
-          <svg viewBox="0 0 120 120" aria-hidden="true">
-            <circle class="ring-bg" cx="60" cy="60" r="52" />
-            <circle class="ring-fg" cx="60" cy="60" r="52" />
-          </svg>
-          <span class="ring-num">0%</span>
-          <h4>Back-end</h4>
-        </div>
-        <div class="ring" data-value="25">
-          <svg viewBox="0 0 120 120" aria-hidden="true">
-            <circle class="ring-bg" cx="60" cy="60" r="52" />
-            <circle class="ring-fg" cx="60" cy="60" r="52" />
-          </svg>
-          <span class="ring-num">0%</span>
-          <h4>Base de données</h4>
+          <h3 class="outil">Cybersécurité</h3>
+          <p class="outil-desc">
+            Initiation aux bonnes pratiques et à la sécurité des applications.
+          </p>
+          <div class="tags">
+            <span class="tag">Sécurité</span>
+            <span class="tag">Réseau</span>
+          </div>
         </div>
       </div>
     </section>
@@ -170,19 +180,40 @@
       </div>
       <div class="projects-grid">
         <div class="project-card">
+          <div class="project-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="16 18 22 12 16 6" />
+              <polyline points="8 6 2 12 8 18" />
+            </svg>
+          </div>
           <h3>Portfolio personnel</h3>
           <p>
-            Site vitrine responsive développé en HTML, CSS et JavaScript pour
-            présenter mon parcours.
+            Site vitrine responsive et animé, développé en HTML, CSS et
+            JavaScript pour présenter mon parcours.
           </p>
+          <div class="project-tags">
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+            <span class="tag">JavaScript</span>
+          </div>
           <a class="btn-outline" href="projets.html">Voir la page projets</a>
         </div>
+
         <div class="project-card">
+          <div class="project-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
+            </svg>
+          </div>
           <h3>Code source sur GitHub</h3>
           <p>
             Retrouvez l'ensemble de mes dépôts et projets open source sur mon
             profil GitHub.
           </p>
+          <div class="project-tags">
+            <span class="tag">GitHub</span>
+            <span class="tag">Open source</span>
+          </div>
           <a class="btn-outline" href="https://www.github.com/donas9269" target="_blank" rel="noopener">
             Voir mon GitHub
           </a>
@@ -193,30 +224,68 @@
       </div>
     </section>
 
-    <!-- CV -->
-    <section id="CV">
-      <div class="cv-box">
-        <div class="cv-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-            <polyline points="14 2 14 8 20 8" />
-            <line x1="12" y1="18" x2="12" y2="12" />
-            <polyline points="9 15 12 18 15 15" />
-          </svg>
+    <!-- Contact -->
+    <section id="Contact">
+      <div class="title">
+        <h1>Me contacter</h1>
+        <p>Une question, une opportunité ? Écrivez-moi, je réponds vite.</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-info">
+          <h2>Restons en contact</h2>
+          <p class="contact-lead">
+            N'hésitez pas à me joindre par le moyen qui vous convient le mieux.
+          </p>
+
+          <a class="contact-method" href="https://wa.me/22892696236" target="_blank" rel="noopener">
+            <span class="ci-icon"><i class="fi fi-brands-whatsapp"></i></span>
+            <span class="ci-text">
+              <strong>WhatsApp</strong>
+              <span>+228 92 69 62 36</span>
+            </span>
+          </a>
+
+          <a class="contact-method" href="https://www.linkedin.com/in/komi-anani-dieu-donné-aziano-679687329" target="_blank" rel="noopener">
+            <span class="ci-icon"><i class="fi fi-brands-linkedin"></i></span>
+            <span class="ci-text">
+              <strong>LinkedIn</strong>
+              <span>Komi Anani Dieu-Donné AZIANO</span>
+            </span>
+          </a>
+
+          <a class="contact-method" href="https://www.github.com/donas9269" target="_blank" rel="noopener">
+            <span class="ci-icon"><i class="fi fi-brands-github"></i></span>
+            <span class="ci-text">
+              <strong>GitHub</strong>
+              <span>donas9269</span>
+            </span>
+          </a>
         </div>
-        <h2 class="cv-title">Mon CV</h2>
-        <p class="cv-sub">
-          Téléchargez mon curriculum vitae pour en savoir plus sur mon parcours,
-          mes compétences et mes expériences.
-        </p>
-        <a class="cv-btn" href="./cv.pdf" download>
-          <span>Télécharger mon CV</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-            <polyline points="7 10 12 15 17 10" />
-            <line x1="12" y1="15" x2="12" y2="3" />
-          </svg>
-        </a>
+
+        <form action="https://formspree.io/f/mjgpvjyq" method="post" class="contact-form">
+          <div class="element">
+            <div class="form-element">
+              <label for="nom">Nom</label>
+              <input type="text" placeholder="Votre nom" id="nom" autocomplete="family-name" name="nom" required />
+            </div>
+            <div class="form-element">
+              <label for="Prenom">Prénom</label>
+              <input type="text" placeholder="Votre prénom" id="Prenom" autocomplete="given-name" name="prenom" required />
+            </div>
+            <div class="form-element">
+              <label for="number">Numéro</label>
+              <input type="tel" placeholder="eg : +228 ..." id="number" name="Numero" />
+            </div>
+            <div class="form-element">
+              <label for="formtxt">Message</label>
+              <textarea name="message" id="formtxt" class="txt" required></textarea>
+            </div>
+            <div class="form-element">
+              <button class="btn" id="submit" type="submit">Envoyer le message</button>
+            </div>
+          </div>
+        </form>
       </div>
     </section>
 
